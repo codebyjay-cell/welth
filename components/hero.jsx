@@ -30,7 +30,7 @@ const HeroSection = () => {
     <section className="px-4 pt-40 pb-20">
       <div className="container mx-auto text-center">
         <h1 className="text-5xl md:text-8xl lg:text-[105px] pb-6 gradient-title">
-          Manage Your Finances <br /> with Intelligence
+          Manage Stocks and Finances <br /> with Intelligence
         </h1>
         <p className="max-w-2xl mx-auto mb-8 text-xl text-gray-600">
           An AI-powered financial management platform that helps you track,
