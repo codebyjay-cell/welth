@@ -123,6 +123,99 @@ const LandingPage = () => {
           </Link>
         </div>
       </section>
+
+      {/* Stocks Section */}
+     <section className="py-20 bg-gradient-to-b from-gray-100 to-white">
+  <div className="container px-4 mx-auto">
+    <h2 className="mb-4 text-4xl font-bold text-center">📈 Top Stocks</h2>
+    <p className="mb-10 text-center text-gray-500">
+      Track and explore popular stocks across global markets
+    </p>
+
+    {/* Market Summary */}
+    <div className="grid grid-cols-2 gap-4 mb-10 text-center md:grid-cols-4">
+      <div className="p-4 bg-white shadow rounded-xl">
+        <p className="text-gray-500">Market Trend</p>
+        <p className="font-bold text-green-600">Bullish 📈</p>
+      </div>
+      <div className="p-4 bg-white shadow rounded-xl">
+        <p className="text-gray-500">Top Gainer</p>
+        <p className="font-bold text-green-600">Tesla +5.2%</p>
+      </div>
+      <div className="p-4 bg-white shadow rounded-xl">
+        <p className="text-gray-500">Top Loser</p>
+        <p className="font-bold text-red-500">Paytm -2.1%</p>
+      </div>
+      <div className="p-4 bg-white shadow rounded-xl">
+        <p className="text-gray-500">Market Status</p>
+        <p className="font-bold text-blue-600">Open 🟢</p>
+      </div>
+    </div>
+
+    {/* Stock Grid */}
+    <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
+      {[
+        { name: "Apple", price: 180, change: "+1.2%" },
+        { name: "Google", price: 140, change: "-0.5%" },
+        { name: "Amazon", price: 130, change: "+0.8%" },
+        { name: "Microsoft", price: 320, change: "+1.5%" },
+        { name: "Tesla", price: 250, change: "+5.2%" },
+        { name: "Meta", price: 300, change: "+2.3%" },
+        { name: "Netflix", price: 400, change: "-1.1%" },
+        { name: "Nvidia", price: 500, change: "+3.7%" },
+
+        { name: "Reliance", price: 2800, change: "+0.9%" },
+        { name: "TCS", price: 3500, change: "+1.1%" },
+        { name: "Infosys", price: 1500, change: "-0.4%" },
+        { name: "HDFC Bank", price: 1600, change: "+0.6%" },
+        { name: "ICICI Bank", price: 950, change: "+0.7%" },
+        { name: "Wipro", price: 450, change: "-0.8%" },
+        { name: "SBI", price: 600, change: "+1.0%" },
+        { name: "ITC", price: 450, change: "+0.3%" }
+      ].map((stock, index) => (
+        <Card
+          key={index}
+          className="p-4 text-center transition-transform duration-300 hover:scale-105 hover:shadow-xl"
+        >
+          <CardContent>
+            <h3 className="text-lg font-semibold">{stock.name}</h3>
+
+            <p className="text-2xl font-bold text-blue-600">
+              ₹{stock.price}
+            </p>
+
+            <p
+              className={`mb-3 font-medium ${
+                stock.change.includes("+")
+                  ? "text-green-600"
+                  : "text-red-500"
+              }`}
+            >
+              {stock.change}
+            </p>
+
+            {/* Buttons UI */}
+            <div className="flex justify-center gap-2">
+              <button className="px-3 py-1 text-white transition bg-green-500 rounded hover:bg-green-600">
+                Buy
+              </button>
+
+              <button className="px-3 py-1 text-white transition bg-red-500 rounded hover:bg-red-600">
+                Sell
+              </button>
+            </div>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+
+    {/* Footer Note */}
+    <p className="mt-10 text-sm text-center text-gray-400">
+      * Stock prices are for demo purposes only
+    </p>
+  </div>
+</section>
+
     </div>
   );
 };

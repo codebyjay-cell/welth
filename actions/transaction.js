@@ -125,7 +125,7 @@ function calculateNextRecurringDate(startDate, interval) {
 // Scan Receipt
 export async function scanReceipt(file) {
   try {
-    const model = genAI.getGenerativeModel({ model: "gemini-pro-vision",});
+    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash-latest",});
 
     // Convert File to ArrayBuffer
     const arrayBuffer = await file.arrayBuffer();
